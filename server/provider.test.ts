@@ -313,11 +313,11 @@ if (process.argv.includes("--version")) {
   console.log(${JSON.stringify(supportedHelp)});
 } else {
   require("node:fs").writeFileSync(${JSON.stringify(pidFile)}, String(process.pid));
-  console.log(JSON.stringify({type:"system",subtype:"init",session_id:"fixture-session",model:"fixture"}));
   process.on("SIGTERM", () => {
     require("node:fs").writeFileSync(${JSON.stringify(terminatedFile)}, "SIGTERM");
     process.exit(0);
   });
+  console.log(JSON.stringify({type:"system",subtype:"init",session_id:"fixture-session",model:"fixture"}));
   setInterval(() => {}, 1000);
 }
 `,

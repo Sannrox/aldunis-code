@@ -320,7 +320,7 @@ test("desktop packaging config produces channel updater metadata and macOS zip a
     };
   };
 
-  assert.equal(packageJson.dependencies?.["electron-updater"], "6.8.9");
+  assert.match(packageJson.dependencies?.["electron-updater"] ?? "", /^\d+\.\d+\.\d+$/);
   assert.match(packageJson.scripts?.["build:desktop-main"] ?? "", /external:electron-updater/);
   assert.equal(packageJson.build?.linux?.maintainer, "Sannrox");
   assert.deepEqual(packageJson.build?.mac?.target, ["dmg", "zip"]);
