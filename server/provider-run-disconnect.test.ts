@@ -57,8 +57,6 @@ if (process.argv.includes("--version")) {
 } else if (process.argv.includes("--help")) {
   console.log(${JSON.stringify(supportedHelp)});
 } else {
-  console.log(JSON.stringify({type:"system",subtype:"init",session_id:"fixture-session",model:"fixture"}));
-  console.log(JSON.stringify(${scenario.event}));
   process.on("SIGTERM", () => {
     console.log(JSON.stringify({type:"assistant",message:{content:[{type:"text",text:"raced after close"}]}}));
     setTimeout(() => {
@@ -66,6 +64,8 @@ if (process.argv.includes("--version")) {
       process.exit(0);
     }, 250);
   });
+  console.log(JSON.stringify({type:"system",subtype:"init",session_id:"fixture-session",model:"fixture"}));
+  console.log(JSON.stringify(${scenario.event}));
   setInterval(() => {}, 1000);
 }
 `,
